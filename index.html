@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trivia — Shree Swaminarayan Gurukul International School</title>
+<link rel="icon" href="data:image/jpeg;base64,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r1o0vL3DPku9iXDz5l7sq3h4jXnAmu3GDl35nyrHq2cJkekFmVrH6PcEHLpg1ZCAk9Dze2BL9seG/wAIdn1xeWwLkMgYj1WqUA2hz5jTIo17TArfDMTPbtDw3NyqzzgX41wXbKlYQBbT7O8srLb9jKPKB9EyQ5oIrZVfyLKWUH3gEEj4iBH91nfl8X9Xf9/Ax3Wd+Xxf1d/38B3Wd+Xxf1d/38D1XXmd6Oa7HK7HMBQ4JXfUAm4gHW+uj8YEoIGYCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB//2Q==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon-900:#5E1420;
+    --maroon-700:#7E1B2B;
+    --maroon-600:#932336;
+    --maroon-100:#F7E4E4;
+    --gold:#C7962E;
+    --gold-light:#E8C97A;
+    --cream:#FBF6EC;
+    --cream-2:#F3ECDC;
+    --card:#FFFEFB;
+    --ink:#2A211D;
+    --ink-soft:#6B5F57;
+    --line:#E7DCC6;
+    --success:#2E7D4F;
+    --success-bg:#E4F3E8;
+    --error:#B23A3A;
+    --error-bg:#FBE7E5;
+    --shadow: 0 20px 45px -20px rgba(94,20,32,.28);
+    --shadow-sm: 0 6px 18px -10px rgba(94,20,32,.25);
+    --radius-lg: 26px;
+    --radius-md: 16px;
+    --radius-sm: 10px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1100px 500px at 15% -10%, var(--maroon-100), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, #F3E6C9, transparent 55%),
+      var(--cream);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Fraunces',serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+  button{font-family:inherit;}
+  ::selection{background:var(--gold-light);}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+  }
+
+  /* ---------- Top brand bar ---------- */
+  .brandbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px clamp(18px,4vw,48px);
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand img{height:44px;width:44px;border-radius:50%;object-fit:cover;box-shadow:var(--shadow-sm);}
+  .brand-text{line-height:1.15;}
+  .brand-text .school{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;}
+  .brand-text .app{font-family:'Fraunces',serif;font-weight:700;font-size:22px;color:var(--maroon-700);}
+  .navlink{
+    font-size:14px;font-weight:600;color:var(--ink-soft);text-decoration:none;
+    padding:9px 16px;border-radius:999px;border:1px solid transparent;transition:all .18s ease;
+  }
+  .navlink:hover{color:var(--maroon-700);border-color:var(--line);background:var(--card);}
+
+  .diamond-divider{display:flex;align-items:center;gap:10px;justify-content:center;margin:6px 0 22px;color:var(--gold);}
+  .diamond-divider::before,.diamond-divider::after{content:"";flex:1;max-width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+  .diamond-divider i{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);display:inline-block;}
+
+  /* ---------- Layout shell ---------- */
+  #app{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,48px) 80px;}
+
+  /* ---------- HOME ---------- */
+  .home-hero{
+    text-align:center;padding:clamp(30px,7vw,70px) 20px clamp(20px,4vw,40px);
+    animation:fadeUp .6s ease both;
+  }
+  .home-hero .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;}
+  .home-hero h1{font-size:clamp(46px,8vw,92px);margin:10px 0 6px;color:var(--maroon-700);letter-spacing:-.01em;line-height:1;}
+  .home-hero p{font-size:clamp(16px,2vw,19px);color:var(--ink-soft);max-width:520px;margin:0 auto 34px;}
+  .btn{
+    border:none;cursor:pointer;font-weight:700;border-radius:999px;transition:transform .16s ease, box-shadow .16s ease, background .16s ease;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{
+    background:linear-gradient(180deg,var(--maroon-600),var(--maroon-700));
+    color:#fff;padding:20px 52px;font-size:20px;box-shadow:var(--shadow);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 26px 50px -18px rgba(94,20,32,.4);}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-light),var(--gold));color:var(--maroon-900);padding:14px 30px;font-size:15px;}
+  .btn-gold:hover{transform:translateY(-2px);}
+  .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink-soft);padding:11px 22px;font-size:14px;}
+  .btn-ghost:hover{border-color:var(--maroon-600);color:var(--maroon-700);}
+  .btn-sm{padding:8px 16px;font-size:13px;border-radius:10px;}
+  .btn-danger{background:var(--error-bg);color:var(--error);padding:8px 16px;font-size:13px;border-radius:10px;}
+  .btn-danger:hover{background:var(--error);color:#fff;}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none !important;}
+
+  .home-admin-row{margin-top:8px;}
+  .home-stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:44px;}
+  .stat-pill{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:14px 22px;min-width:120px;box-shadow:var(--shadow-sm);
+  }
+  .stat-pill .num{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:24px;color:var(--maroon-700);}
+  .stat-pill .lbl{font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;}
+
+  /* ---------- QUIZ ---------- */
+  .progress-wrap{max-width:720px;margin:0 auto 6px;}
+  .progress-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft);margin-bottom:8px;font-weight:600;}
+  .progress-track{height:6px;border-radius:99px;background:var(--cream-2);overflow:hidden;}
+  .progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--maroon-600));transition:width .5s cubic-bezier(.65,0,.35,1);}
+
+  .quiz-card{
+    max-width:720px;margin:26px auto 0;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius-lg);padding:clamp(28px,5vw,52px);box-shadow:var(--shadow);
+  }
+  .quiz-card.anim{animation:cardIn .38s cubic-bezier(.2,.7,.3,1) both;}
+  @keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.985);}to{opacity:1;transform:none;}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+  .q-text{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(24px,3.4vw,32px);line-height:1.32;color:var(--ink);margin:0 0 30px;}
+  .options-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:640px){.options-grid{grid-template-columns:1fr;}}
+  .opt-btn{
+    text-align:left;background:var(--cream);border:1.5px solid var(--line);border-radius:16px;
+    padding:18px 20px;font-size:16.5px;font-weight:600;color:var(--ink);cursor:pointer;
+    display:flex;align-items:center;gap:12px;transition:all .16s ease;
+  }
+  .opt-letter{
+    width:30px;height:30px;flex:none;border-radius:50%;background:var(--card);border:1.5px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--maroon-700);
+    font-family:'JetBrains Mono',monospace;
+  }
+  .opt-btn:hover:not(:disabled){border-color:var(--maroon-600);background:#fff;transform:translateY(-2px);box-shadow:var(--shadow-sm);}
+  .opt-btn:disabled{cursor:default;}
+  .opt-btn.correct{background:var(--success-bg);border-color:var(--success);color:#204d33;}
+  .opt-btn.correct .opt-letter{background:var(--success);border-color:var(--success);color:#fff;}
+  .opt-btn.incorrect{background:var(--error-bg);border-color:var(--error);color:#7a2626;}
+  .opt-btn.incorrect .opt-letter{background:var(--error);border-color:var(--error);color:#fff;}
+  .opt-btn.dim{opacity:.55;}
+
+  .feedback{
+    margin-top:24px;padding:16px 20px;border-radius:14px;font-size:15px;font-weight:600;
+    display:flex;align-items:flex-start;gap:10px;animation:fadeUp .3s ease both;
+  }
+  .feedback.ok{background:var(--success-bg);color:#204d33;}
+  .feedback.bad{background:var(--error-bg);color:#7a2626;}
+  .feedback .exp{display:block;font-weight:500;margin-top:4px;color:var(--ink-soft);}
+
+  .quiz-actions{display:flex;justify-content:flex-end;margin-top:28px;}
+
+  /* ---------- RESULTS ---------- */
+  .results-wrap{max-width:640px;margin:30px auto 0;text-align:center;animation:fadeUp .5s ease both;}
+  .score-ring{position:relative;width:200px;height:200px;margin:0 auto 22px;}
+  .score-ring svg{transform:rotate(-90deg);}
+  .score-ring .ring-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .score-ring .pct{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:38px;color:var(--maroon-700);}
+  .score-ring .pct-lbl{font-size:12px;color:var(--ink-soft);letter-spacing:.08em;text-transform:uppercase;}
+  .results-title{font-size:clamp(28px,4vw,36px);margin:0 0 6px;color:var(--maroon-700);}
+  .results-sub{color:var(--ink-soft);margin-bottom:30px;}
+  .results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:36px;}
+  .results-grid .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 10px;box-shadow:var(--shadow-sm);}
+  .results-grid .num{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:26px;color:var(--maroon-700);}
+  .results-grid .lbl{font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-top:2px;}
+
+  /* ---------- ADMIN SHELL ---------- */
+  .admin-shell{margin-top:10px;}
+  .admin-tabs{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;}
+  .admin-tab{
+    padding:9px 18px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;color:var(--ink-soft);
+    border:1.5px solid transparent;
+  }
+  .admin-tab.active{background:var(--maroon-700);color:#fff;}
+  .admin-tab:not(.active):hover{border-color:var(--line);color:var(--maroon-700);}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:clamp(20px,3vw,36px);box-shadow:var(--shadow-sm);}
+  .panel + .panel{margin-top:24px;}
+  .panel h2{margin:0 0 4px;font-size:22px;color:var(--maroon-700);}
+  .panel .sub{color:var(--ink-soft);font-size:14px;margin:0 0 22px;}
+
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+  .field.full{grid-column:1/-1;}
+  .field label{font-size:13px;font-weight:700;color:var(--ink);}
+  .field .hint{font-size:11.5px;color:var(--ink-soft);font-weight:500;}
+  input[type=text],input[type=number],textarea,select{
+    border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;
+    font-family:inherit;background:var(--cream);color:var(--ink);width:100%;transition:border-color .15s ease;
+  }
+  input:focus,textarea:focus,select:focus{border-color:var(--maroon-600);outline:none;background:#fff;}
+  textarea{resize:vertical;min-height:64px;}
+  .option-row{display:flex;align-items:center;gap:10px;}
+  .option-row input[type=radio]{accent-color:var(--maroon-700);width:18px;height:18px;flex:none;}
+
+  .form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px;}
+  .search-input{max-width:280px;}
+  .toolbar-actions{display:flex;gap:8px;flex-wrap:wrap;}
+
+  table{width:100%;border-collapse:collapse;font-size:14px;}
+  thead th{
+    text-align:left;background:var(--maroon-700);color:#fff;padding:12px 14px;font-weight:700;font-size:12.5px;
+    text-transform:uppercase;letter-spacing:.05em;
+  }
+  thead th:first-child{border-top-left-radius:10px;}
+  thead th:last-child{border-top-right-radius:10px;}
+  tbody td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tbody tr:hover{background:var(--cream);}
+  .q-cell{max-width:340px;}
+  .q-cell .qt{font-weight:600;color:var(--ink);}
+  .q-cell .topic-tag{display:inline-block;margin-top:4px;font-size:11px;color:var(--maroon-700);background:var(--maroon-100);padding:2px 8px;border-radius:99px;font-weight:700;}
+  .correct-pill{display:inline-block;background:var(--success-bg);color:var(--success);padding:4px 11px;border-radius:99px;font-weight:700;font-size:12.5px;}
+  .row-actions{display:flex;gap:6px;flex-wrap:wrap;}
+  .empty-state{text-align:center;padding:50px 20px;color:var(--ink-soft);}
+  .empty-state .big{font-size:40px;margin-bottom:10px;}
+
+  .badge-count{background:var(--gold);color:var(--maroon-900);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800;margin-left:6px;}
+
+  /* modal */
+  .modal-overlay{position:fixed;inset:0;background:rgba(42,33,29,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;animation:fadeUp .2s ease both;}
+  .modal-box{background:#fff;border-radius:20px;max-width:560px;width:100%;padding:30px;box-shadow:var(--shadow);max-height:86vh;overflow:auto;}
+  .modal-box h3{margin-top:0;color:var(--maroon-700);}
+  .modal-close-row{display:flex;justify-content:flex-end;margin-top:20px;}
+
+  /* generator */
+  .gen-results{margin-top:26px;display:flex;flex-direction:column;gap:14px;}
+  .gen-card{border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--cream);}
+  .gen-card.selected{border-color:var(--maroon-600);background:#fff;}
+  .gen-card .top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .gen-card .gq{font-weight:700;font-size:15.5px;margin:0 0 8px;}
+  .gen-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13.5px;color:var(--ink-soft);margin-bottom:8px;}
+  .gen-opts .is-correct{color:var(--success);font-weight:700;}
+  .gen-card-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+  .select-check{width:20px;height:20px;accent-color:var(--maroon-700);}
+
+  .toast{
+    position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;
+    padding:13px 24px;border-radius:99px;font-size:14px;font-weight:600;box-shadow:var(--shadow);
+    z-index:100;animation:toastIn .25s ease both;
+  }
+  @keyframes toastIn{from{opacity:0;transform:translate(-50%,10px);}to{opacity:1;transform:translate(-50%,0);}}
+
+  footer.site-footer{text-align:center;padding:30px 0 10px;color:var(--ink-soft);font-size:12.5px;}
+
+  @media (max-width:700px){
+    .form-grid{grid-template-columns:1fr;}
+    .results-grid{grid-template-columns:1fr 1fr 1fr;gap:8px;}
+    .results-grid .card{padding:12px 4px;}
+    .results-grid .num{font-size:20px;}
+  }
+</style>
+</head>
+<body>
+<div class="brandbar">
+  <a href="#/" class="brand" style="text-decoration:none;">
+    <img src="data:image/jpeg;base64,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r1o0vL3DPku9iXDz5l7sq3h4jXnAmu3GDl35nyrHq2cJkekFmVrH6PcEHLpg1ZCAk9Dze2BL9seG/wAIdn1xeWwLkMgYj1WqUA2hz5jTIo17TArfDMTPbtDw3NyqzzgX41wXbKlYQBbT7O8srLb9jKPKB9EyQ5oIrZVfyLKWUH3gEEj4iBH91nfl8X9Xf9/Ax3Wd+Xxf1d/38B3Wd+Xxf1d/38D1XXmd6Oa7HK7HMBQ4JXfUAm4gHW+uj8YEoIGYCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB//2Q==" alt="Shree Swaminarayan Gurukul International School logo">
+    <div class="brand-text">
+      <div class="school">Shree Swaminarayan Gurukul · Gurugram</div>
+      <div class="app">Trivia</div>
+    </div>
+  </a>
+  <nav id="topnav"></nav>
+</div>
+
+<div id="app"></div>
+
+<footer class="site-footer">Trivia · Shree Swaminarayan Gurukul International School, Gurugram</footer>
+
+<script>
+/* ============ Storage ============ */
+const BANK_KEY = 'trivia_question_bank_v1';
+
+const SEED_QUESTIONS = [
+  { id: 'seed1', question: 'What is the capital of India?', options: ['Mumbai','New Delhi','Kolkata','Chennai'], correct: 1, explanation: 'New Delhi has been the capital of India since 1911.', topic: 'General Knowledge' },
+  { id: 'seed2', question: 'Which river is considered the holiest in Hindu tradition?', options: ['Yamuna','Godavari','Ganga','Kaveri'], correct: 2, explanation: 'The Ganga is revered as the holiest river in Hindu culture.', topic: 'Culture' },
+  { id: 'seed3', question: 'Who wrote the Ramayana?', options: ['Ved Vyasa','Valmiki','Tulsidas','Kalidasa'], correct: 1, explanation: 'The sage Valmiki is credited as the original author of the Ramayana.', topic: 'Culture' },
+  { id: 'seed4', question: 'What is the chemical symbol for gold?', options: ['Ag','Gd','Au','Go'], correct: 2, explanation: '"Au" comes from the Latin word "aurum".', topic: 'Science' },
+  { id: 'seed5', question: 'How many players are on the field for one cricket team?', options: ['9','10','11','12'], correct: 2, explanation: 'A cricket team fields 11 players at a time.', topic: 'Sports' },
+  { id: 'seed6', question: 'Which planet is known as the Red Planet?', options: ['Venus','Mars','Jupiter','Saturn'], correct: 1, explanation: 'Mars appears red due to iron oxide on its surface.', topic: 'Science' },
+  { id: 'seed7', question: 'In which year did India gain independence?', options: ['1945','1946','1947','1950'], correct: 2, explanation: 'India became independent on 15 August 1947.', topic: 'History' },
+  { id: 'seed8', question: 'What is the national bird of India?', options: ['Sparrow','Peacock','Parrot','Crow'], correct: 1, explanation: 'The peacock was declared India\'s national bird in 1963.', topic: 'General Knowledge' },
+  { id: 'seed9', question: 'Which festival is known as the festival of lights?', options: ['Holi','Navratri','Diwali','Baisakhi'], correct: 2, explanation: 'Diwali celebrates the victory of light over darkness.', topic: 'Culture' },
+  { id: 'seed10', question: 'What is the largest ocean on Earth?', options: ['Atlantic','Indian','Arctic','Pacific'], correct: 3, explanation: 'The Pacific Ocean is the largest and deepest ocean.', topic: 'Geography' }
+];
+
+function loadBank(){
+  try{
+    const raw = localStorage.getItem(BANK_KEY);
+    if(!raw){ saveBank(SEED_QUESTIONS); return SEED_QUESTIONS.slice(); }
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  }catch(e){ return SEED_QUESTIONS.slice(); }
+}
+function saveBank(bank){ localStorage.setItem(BANK_KEY, JSON.stringify(bank)); }
+function uid(){ return 'q_' + Math.random().toString(36).slice(2,10) + Date.now().toString(36); }
+
+let bank = loadBank();
+
+/* ============ Small helpers ============ */
+function esc(str){
+  return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function showToast(msg){
+  const old = document.querySelector('.toast');
+  if(old) old.remove();
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 2200);
+}
+function letters(i){ return ['A','B','C','D'][i]; }
+
+/* ============ Router ============ */
+const app = document.getElementById('app');
+const topnav = document.getElementById('topnav');
+
+function navigate(hash){ window.location.hash = hash; }
+
+window.addEventListener('hashchange', render);
+window.addEventListener('DOMContentLoaded', () => {
+  if(!window.location.hash) window.location.hash = '#/';
+  render();
+});
+
+function currentRoute(){
+  return window.location.hash.replace(/^#/, '') || '/';
+}
+
+function render(){
+  const route = currentRoute();
+  const isAdmin = route.startsWith('/admin');
+  topnav.innerHTML = isAdmin
+    ? `<a class="navlink" href="#/">&larr; Exit Admin</a>`
+    : `<a class="navlink" href="#/admin">Admin</a>`;
+
+  if(route === '/' ) return renderHome();
+  if(route === '/quiz') return renderQuizStart();
+  if(route === '/quiz/play') return renderQuizPlay();
+  if(route === '/quiz/results') return renderResults();
+  if(route === '/admin' || route === '/admin/questions') return renderAdminMaker(route);
+  if(route === '/admin/generator') return renderAdminGenerator();
+  return renderHome();
+}
+
+/* ============ HOME ============ */
+function renderHome(){
+  app.innerHTML = `
+    <div class="home-hero">
+      <div class="kicker">Shree Swaminarayan Gurukul International School</div>
+      <h1>Trivia</h1>
+      <p>A quick, no-login quiz for the classroom. Answer a round of questions, see how you did, and go again.</p>
+      <button class="btn btn-primary" id="startBtn">Start Quiz</button>
+      <div class="home-stats">
+        <div class="stat-pill"><div class="num mono">${bank.length}</div><div class="lbl">Questions ready</div></div>
+        <div class="stat-pill"><div class="num mono">4</div><div class="lbl">Options each</div></div>
+        <div class="stat-pill"><div class="num mono">&infin;</div><div class="lbl">No timer</div></div>
+      </div>
+    </div>
+  `;
+  document.getElementById('startBtn').addEventListener('click', () => navigate('#/quiz'));
+}
+
+/* ============ QUIZ ============ */
+let quizState = null;
+
+function renderQuizStart(){
+  if(bank.length === 0){
+    app.innerHTML = `
+      <div class="quiz-card anim" style="text-align:center;">
+        <h2 class="display" style="color:var(--maroon-700);">No questions yet</h2>
+        <p style="color:var(--ink-soft);">Ask an admin to add some questions before starting the quiz.</p>
+        <a href="#/admin" class="btn btn-gold" style="display:inline-block;text-decoration:none;">Go to Question Maker</a>
+      </div>`;
+    return;
+  }
+  const count = Math.min(10, bank.length);
+  quizState = {
+    questions: shuffle(bank).slice(0, count).map(q => {
+      const opts = q.options.map((text, i) => ({text, isCorrect: i === q.correct}));
+      const shuffled = shuffle(opts);
+      return {
+        question: q.question,
+        explanation: q.explanation || '',
+        topic: q.topic || '',
+        options: shuffled,
+      };
+    }),
+    index: 0,
+    correctCount: 0,
+    answered: false
+  };
+  navigate('#/quiz/play');
+}
+
+function renderQuizPlay(){
+  if(!quizState){ navigate('#/quiz'); return; }
+  const total = quizState.questions.length;
+  const q = quizState.questions[quizState.index];
+  const pct = Math.round(((quizState.index) / total) * 100);
+
+  app.innerHTML = `
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span>Question ${quizState.index + 1} of ${total}</span>
+        <span class="mono">${pct}%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div class="quiz-card anim" id="quizCard">
+      <h2 class="q-text">${esc(q.question)}</h2>
+      <div class="options-grid" id="optsGrid">
+        ${q.options.map((o, i) => `
+          <button class="opt-btn" data-idx="${i}">
+            <span class="opt-letter">${letters(i)}</span>
+            <span>${esc(o.text)}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div id="feedbackSlot"></div>
+      <div class="quiz-actions" id="actionsSlot"></div>
+    </div>
+  `;
+
+  document.querySelectorAll('#optsGrid .opt-btn').forEach(btn => {
+    btn.addEventListener('click', () => selectAnswer(parseInt(btn.dataset.idx, 10)));
+  });
+}
+
+function selectAnswer(idx){
+  if(quizState.answered) return;
+  quizState.answered = true;
+  const q = quizState.questions[quizState.index];
+  const picked = q.options[idx];
+  if(picked.isCorrect) quizState.correctCount++;
+
+  document.querySelectorAll('#optsGrid .opt-btn').forEach((btn, i) => {
+    btn.disabled = true;
+    if(q.options[i].isCorrect) btn.classList.add('correct');
+    else if(i === idx) btn.classList.add('incorrect');
+    else btn.classList.add('dim');
+  });
+
+  const feedbackSlot = document.getElementById('feedbackSlot');
+  feedbackSlot.innerHTML = `
+    <div class="feedback ${picked.isCorrect ? 'ok' : 'bad'}" aria-live="polite">
+      <span>${picked.isCorrect ? '✔️' : '✖️'}</span>
+      <span>
+        ${picked.isCorrect ? 'Correct!' : 'Not quite.'}
+        ${q.explanation ? `<span class="exp">${esc(q.explanation)}</span>` : ''}
+      </span>
+    </div>
+  `;
+
+  const isLast = quizState.index === quizState.questions.length - 1;
+  const actionsSlot = document.getElementById('actionsSlot');
+  actionsSlot.innerHTML = `<button class="btn btn-primary btn-sm" id="nextBtn">${isLast ? 'See Results' : 'Next Question'}</button>`;
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    if(isLast){
+      navigate('#/quiz/results');
+    } else {
+      quizState.index++;
+      quizState.answered = false;
+      renderQuizPlay();
+    }
+  });
+}
+
+function renderResults(){
+  if(!quizState){ navigate('#/'); return; }
+  const total = quizState.questions.length;
+  const correct = quizState.correctCount;
+  const pct = Math.round((correct / total) * 100);
+  const circumference = 2 * Math.PI * 84;
+  const offset = circumference * (1 - pct / 100);
+
+  app.innerHTML = `
+    <div class="results-wrap">
+      <div class="score-ring">
+        <svg width="200" height="200" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="84" fill="none" stroke="var(--cream-2)" stroke-width="14"/>
+          <circle cx="100" cy="100" r="84" fill="none" stroke="url(#grad)" stroke-width="14"
+            stroke-linecap="round" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"
+            style="transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.3,1);"/>
+          <defs>
+            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#C7962E"/>
+              <stop offset="100%" stop-color="#7E1B2B"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="ring-mid">
+          <div class="pct">${pct}%</div>
+          <div class="pct-lbl">Score</div>
+        </div>
+      </div>
+      <h2 class="results-title display">${pct >= 80 ? 'Excellent work!' : pct >= 50 ? 'Well played!' : 'Good effort!'}</h2>
+      <p class="results-sub">Here's how the round went.</p>
+      <div class="results-grid">
+        <div class="card"><div class="num">${correct}</div><div class="lbl">Correct</div></div>
+        <div class="card"><div class="num">${total - correct}</div><div class="lbl">Missed</div></div>
+        <div class="card"><div class="num">${total}</div><div class="lbl">Questions</div></div>
+      </div>
+      <button class="btn btn-primary" id="againBtn">Play Again</button>
+    </div>
+  `;
+  document.getElementById('againBtn').addEventListener('click', () => navigate('#/quiz'));
+}
+
+/* ============ ADMIN: Question Maker ============ */
+let editingId = null;
+let searchTerm = '';
+
+function adminTabs(route){
+  return `
+    <div class="admin-tabs">
+      <a class="admin-tab ${route === '/admin' ? 'active' : ''}" href="#/admin">Question Maker <span class="badge-count">${bank.length}</span></a>
+      <a class="admin-tab ${route === '/admin/questions' ? 'active' : ''}" href="#/admin/questions">Manage Questions</a>
+      <a class="admin-tab" href="#/admin/generator">Question Generator</a>
+      <a class="admin-tab" href="#/quiz">Preview Live Quiz →</a>
+    </div>
+  `;
+}
+
+function renderAdminMaker(route){
+  const editing = editingId ? bank.find(q => q.id === editingId) : null;
+  const filtered = bank.filter(q => q.question.toLowerCase().includes(searchTerm.toLowerCase()));
+
+  app.innerHTML = `
+    <div class="admin-shell">
+      ${adminTabs(route)}
+
+      <div class="panel">
+        <h2>${editing ? 'Edit Question' : 'Question Maker'}</h2>
+        <p class="sub">${editing ? 'Update this question, then save your changes.' : 'Write a question, four options, and mark the correct one.'}</p>
+        <form id="qForm">
+          <div class="field full">
+            <label for="f-question">Question</label>
+            <textarea id="f-question" required placeholder="e.g. What is the capital of India?">${esc(editing ? editing.question : '')}</textarea>
+          </div>
+          <div class="form-grid">
+            ${[0,1,2,3].map(i => `
+              <div class="field">
+                <label for="f-opt${i}">Option ${letters(i)}</label>
+                <div class="option-row">
+                  <input type="radio" name="correct" value="${i}" id="f-correct${i}" ${editing && editing.correct === i ? 'checked' : (!editing && i===0 ? '' : '')}>
+                  <input type="text" id="f-opt${i}" required placeholder="Option ${letters(i)}" value="${esc(editing ? editing.options[i] : '')}">
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="field full">
+            <label for="f-topic">Topic <span class="hint">(optional, helps you search later)</span></label>
+            <input type="text" id="f-topic" placeholder="e.g. History" value="${esc(editing ? (editing.topic||'') : '')}">
+          </div>
+          <div class="field full">
+            <label for="f-exp">Explanation <span class="hint">(optional, shown after answering)</span></label>
+            <textarea id="f-exp" placeholder="Why is this the correct answer?">${esc(editing ? (editing.explanation||'') : '')}</textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-sm">${editing ? 'Save Question' : 'Add Question'}</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="clearFormBtn">Clear Form</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <h2 style="margin:0;">All Questions</h2>
+          <div class="toolbar-actions">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search questions…" value="${esc(searchTerm)}">
+            <button class="btn btn-ghost btn-sm" id="exportBtn">Export JSON</button>
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+              Import JSON
+              <input type="file" accept="application/json" id="importInput" style="display:none;">
+            </label>
+          </div>
+        </div>
+        ${renderQuestionTable(filtered)}
+      </div>
+    </div>
+    <div id="modalSlot"></div>
+  `;
+
+  document.getElementById('qForm').addEventListener('submit', onSubmitForm);
+  document.getElementById('clearFormBtn').addEventListener('click', () => { editingId = null; render(); });
+  document.getElementById('searchInput').addEventListener('input', (e) => { searchTerm = e.target.value; renderAdminMaker(route); });
+  document.getElementById('exportBtn').addEventListener('click', exportJSON);
+  document.getElementById('importInput').addEventListener('change', importJSON);
+
+  document.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => { editingId = b.dataset.edit; render(); window.scrollTo({top:0, behavior:'smooth'}); }));
+  document.querySelectorAll('[data-delete]').forEach(b => b.addEventListener('click', () => onDelete(b.dataset.delete)));
+  document.querySelectorAll('[data-preview]').forEach(b => b.addEventListener('click', () => openPreview(b.dataset.preview)));
+}
+
+function renderQuestionTable(list){
+  if(list.length === 0){
+    return `<div class="empty-state"><div class="big">🗂️</div>No questions match yet. Add one above, or adjust your search.</div>`;
+  }
+  return `
+    <table>
+      <thead><tr><th>Question</th><th>Correct Answer</th><th>Actions</th></tr></thead>
+      <tbody>
+        ${list.map(q => `
+          <tr>
+            <td class="q-cell">
+              <div class="qt">${esc(q.question)}</div>
+              ${q.topic ? `<span class="topic-tag">${esc(q.topic)}</span>` : ''}
+            </td>
+            <td><span class="correct-pill">${esc(q.options[q.correct])}</span></td>
+            <td>
+              <div class="row-actions">
+                <button class="btn btn-ghost btn-sm" data-preview="${q.id}">Preview</button>
+                <button class="btn btn-gold btn-sm" data-edit="${q.id}">Edit</button>
+                <button class="btn btn-danger" data-delete="${q.id}">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function onSubmitForm(e){
+  e.preventDefault();
+  const question = document.getElementById('f-question').value.trim();
+  const options = [0,1,2,3].map(i => document.getElementById('f-opt'+i).value.trim());
+  const correctRadio = document.querySelector('input[name="correct"]:checked');
+  const topic = document.getElementById('f-topic').value.trim();
+  const explanation = document.getElementById('f-exp').value.trim();
+
+  if(!question || options.some(o => !o) || !correctRadio){
+    showToast('Please fill in the question, all 4 options, and select the correct one.');
+    return;
+  }
+  const correct = parseInt(correctRadio.value, 10);
+
+  if(editingId){
+    const q = bank.find(x => x.id === editingId);
+    Object.assign(q, { question, options, correct, topic, explanation });
+    showToast('Question updated.');
+  } else {
+    bank.push({ id: uid(), question, options, correct, topic, explanation });
+    showToast('Question added.');
+  }
+  saveBank(bank);
+  editingId = null;
+  render();
+}
+
+function onDelete(id){
+  if(!confirm('Delete this question? This cannot be undone.')) return;
+  bank = bank.filter(q => q.id !== id);
+  saveBank(bank);
+  showToast('Question deleted.');
+  render();
+}
+
+function openPreview(id){
+  const q = bank.find(x => x.id === id);
+  if(!q) return;
+  document.getElementById('modalSlot').innerHTML = `
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal-box">
+        <h3>Preview</h3>
+        <p style="font-family:'Fraunces',serif;font-weight:600;font-size:19px;">${esc(q.question)}</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${q.options.map((o,i) => `
+            <div style="padding:10px 14px;border-radius:10px;border:1.5px solid ${i===q.correct ? 'var(--success)' : 'var(--line)'};background:${i===q.correct ? 'var(--success-bg)' : 'var(--cream)'};">
+              <strong>${letters(i)}.</strong> ${esc(o)} ${i===q.correct ? ' ✔️' : ''}
+            </div>
+          `).join('')}
+        </div>
+        ${q.explanation ? `<p style="color:var(--ink-soft);margin-top:14px;"><em>${esc(q.explanation)}</em></p>` : ''}
+        <div class="modal-close-row"><button class="btn btn-primary btn-sm" id="closeModalBtn">Close</button></div>
+      </div>
+    </div>
+  `;
+  document.getElementById('closeModalBtn').addEventListener('click', () => document.getElementById('modalSlot').innerHTML = '');
+  document.getElementById('modalOverlay').addEventListener('click', (e) => { if(e.target.id === 'modalOverlay') document.getElementById('modalSlot').innerHTML = ''; });
+}
+
+function exportJSON(){
+  const blob = new Blob([JSON.stringify(bank, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'trivia-questions.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Exported questions.json');
+}
+
+function importJSON(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const data = JSON.parse(reader.result);
+      if(!Array.isArray(data)) throw new Error('not an array');
+      const cleaned = data.filter(q => q.question && Array.isArray(q.options) && q.options.length === 4 && typeof q.correct === 'number')
+        .map(q => ({ id: uid(), question: q.question, options: q.options, correct: q.correct, topic: q.topic || '', explanation: q.explanation || '' }));
+      bank = bank.concat(cleaned);
+      saveBank(bank);
+      showToast(`Imported ${cleaned.length} question(s).`);
+      render();
+    }catch(err){
+      showToast('That file could not be read as a question list.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ============ ADMIN: Generator ============ */
+let generatedQueue = [];
+
+const GEN_TEMPLATES = [
+  (topic) => ({ q: `Which of these best relates to ${topic}?`, correctText: `A core concept in ${topic}`, distractors: ['An unrelated idea', 'A common misconception', 'A different subject entirely'] }),
+  (topic) => ({ q: `${topic} is most closely studied within which broad area?`, correctText: `${topic} studies`, distractors: ['Unrelated field A', 'Unrelated field B', 'Unrelated field C'] }),
+  (topic) => ({ q: `True or false style: which statement about ${topic} is most accurate?`, correctText: `A generally accepted fact about ${topic}`, distractors: ['A commonly confused detail', 'An outdated claim', 'An unrelated statement'] }),
+  (topic) => ({ q: `What would a student learning about ${topic} encounter first?`, correctText: `An introductory idea in ${topic}`, distractors: ['An advanced exception', 'A tangential topic', 'A historical footnote'] }),
+  (topic) => ({ q: `Which term is most associated with ${topic}?`, correctText: `A key term from ${topic}`, distractors: ['A term from a different topic', 'A made-up term', 'A term with no clear link'] })
+];
+
+function generateDemoQuestions(topic, difficulty, count){
+  const out = [];
+  for(let i=0;i<count;i++){
+    const tpl = GEN_TEMPLATES[i % GEN_TEMPLATES.length](topic);
+    const options = shuffle([tpl.correctText, ...tpl.distractors]);
+    const correct = options.indexOf(tpl.correctText);
+    out.push({
+      _genId: 'gen_' + i + '_' + Math.random().toString(36).slice(2,8),
+      question: `${tpl.q} (${difficulty})`,
+      options,
+      correct,
+      topic,
+      explanation: `Demo question generated for "${topic}" — edit before adding to your quiz.`,
+      selected: true
+    });
+  }
+  return out;
+}
+
+function renderAdminGenerator(){
+  app.innerHTML = `
+    <div class="admin-shell">
+      ${adminTabs('/admin/generator')}
+      <div class="panel">
+        <h2>Question Generator</h2>
+        <p class="sub">No AI key is configured, so this creates clearly-marked demo questions you can edit before adding them to your quiz.</p>
+        <form id="genForm" class="form-grid">
+          <div class="field">
+            <label for="g-topic">Topic</label>
+            <input type="text" id="g-topic" required placeholder="e.g. Indian History">
+          </div>
+          <div class="field">
+            <label for="g-diff">Class / Difficulty</label>
+            <select id="g-diff">
+              <option>Easy</option>
+              <option>Medium</option>
+              <option>Hard</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="g-count">Number of questions</label>
+            <input type="number" id="g-count" min="1" max="30" value="10">
+          </div>
+          <div class="field" style="align-self:flex-end;">
+            <button type="submit" class="btn btn-primary btn-sm">Generate Questions</button>
+          </div>
+        </form>
+      </div>
+      <div class="panel" id="genResultsPanel" style="${generatedQueue.length ? '' : 'display:none;'}">
+        <div class="toolbar">
+          <h2 style="margin:0;">Review Generated Questions <span class="badge-count">${generatedQueue.length}</span></h2>
+          <button class="btn btn-primary btn-sm" id="addSelectedBtn">Add Selected to Quiz Bank</button>
+        </div>
+        <div class="gen-results" id="genResultsList"></div>
+      </div>
+    </div>
+  `;
+  document.getElementById('genForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const topic = document.getElementById('g-topic').value.trim() || 'General Knowledge';
+    const difficulty = document.getElementById('g-diff').value;
+    const count = Math.max(1, Math.min(30, parseInt(document.getElementById('g-count').value, 10) || 10));
+    generatedQueue = generateDemoQuestions(topic, difficulty, count);
+    renderAdminGenerator();
+  });
+  if(generatedQueue.length) renderGenResults();
+  const addBtn = document.getElementById('addSelectedBtn');
+  if(addBtn) addBtn.addEventListener('click', addSelectedGenerated);
+}
+
+function renderGenResults(){
+  const list = document.getElementById('genResultsList');
+  if(!list) return;
+  list.innerHTML = generatedQueue.map(g => `
+    <div class="gen-card ${g.selected ? 'selected' : ''}" data-genid="${g._genId}">
+      <div class="top-row">
+        <label style="display:flex;gap:10px;align-items:flex-start;flex:1;">
+          <input type="checkbox" class="select-check" data-select="${g._genId}" ${g.selected ? 'checked' : ''}>
+          <span class="gq">${esc(g.question)}</span>
+        </label>
+      </div>
+      <div class="gen-opts">
+        ${g.options.map((o,i) => `<div class="${i===g.correct?'is-correct':''}">${letters(i)}. ${esc(o)}${i===g.correct?' ✔':''}</div>`).join('')}
+      </div>
+      <div class="gen-card-actions">
+        <button class="btn btn-ghost btn-sm" data-editgen="${g._genId}">Edit</button>
+        <button class="btn btn-danger" data-delgen="${g._genId}">Delete</button>
+      </div>
+    </div>
+  `).join('');
+
+  list.querySelectorAll('[data-select]').forEach(cb => cb.addEventListener('change', () => {
+    const g = generatedQueue.find(x => x._genId === cb.dataset.select);
+    g.selected = cb.checked;
+  }));
+  list.querySelectorAll('[data-delgen]').forEach(b => b.addEventListener('click', () => {
+    generatedQueue = generatedQueue.filter(x => x._genId !== b.dataset.delgen);
+    renderAdminGenerator();
+  }));
+  list.querySelectorAll('[data-editgen]').forEach(b => b.addEventListener('click', () => openGenEdit(b.dataset.editgen)));
+}
+
+function openGenEdit(genId){
+  const g = generatedQueue.find(x => x._genId === genId);
+  if(!g) return;
+  document.getElementById('app').insertAdjacentHTML('beforeend', `
+    <div class="modal-overlay" id="genEditOverlay">
+      <div class="modal-box">
+        <h3>Edit Generated Question</h3>
+        <div class="field full"><label>Question</label><textarea id="ge-q">${esc(g.question)}</textarea></div>
+        <div class="form-grid">
+          ${[0,1,2,3].map(i => `
+            <div class="field">
+              <label>Option ${letters(i)}</label>
+              <div class="option-row">
+                <input type="radio" name="ge-correct" value="${i}" ${g.correct===i?'checked':''}>
+                <input type="text" id="ge-opt${i}" value="${esc(g.options[i])}">
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="modal-close-row">
+          <button class="btn btn-ghost btn-sm" id="geCancel">Cancel</button>
+          <button class="btn btn-primary btn-sm" id="geSave">Save</button>
+        </div>
+      </div>
+    </div>
+  `);
+  document.getElementById('geCancel').addEventListener('click', () => document.getElementById('genEditOverlay').remove());
+  document.getElementById('geSave').addEventListener('click', () => {
+    g.question = document.getElementById('ge-q').value.trim();
+    g.options = [0,1,2,3].map(i => document.getElementById('ge-opt'+i).value.trim());
+    const cr = document.querySelector('input[name="ge-correct"]:checked');
+    if(cr) g.correct = parseInt(cr.value, 10);
+    document.getElementById('genEditOverlay').remove();
+    renderGenResults();
+  });
+}
+
+function addSelectedGenerated(){
+  const selected = generatedQueue.filter(g => g.selected);
+  if(selected.length === 0){ showToast('Select at least one question to add.'); return; }
+  selected.forEach(g => {
+    bank.push({ id: uid(), question: g.question, options: g.options, correct: g.correct, topic: g.topic, explanation: g.explanation });
+  });
+  saveBank(bank);
+  generatedQueue = generatedQueue.filter(g => !g.selected);
+  showToast(`Added ${selected.length} question(s) to the quiz bank.`);
+  renderAdminGenerator();
+}
+
+</script>
+</body>
+</html>
