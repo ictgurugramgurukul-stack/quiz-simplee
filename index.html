@@ -243,6 +243,17 @@
   .gen-card-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
   .select-check{width:20px;height:20px;accent-color:var(--maroon-700);}
 
+  /* images */
+  .q-image{display:block;max-width:100%;max-height:340px;margin:-8px auto 28px;border-radius:14px;border:1px solid var(--line);background:#fff;padding:8px;object-fit:contain;}
+  .img-drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;background:var(--cream);color:var(--ink-soft);font-size:14px;cursor:pointer;transition:border-color .15s ease, background .15s ease;}
+  .img-drop:hover,.img-drop.drag{border-color:var(--maroon-600);background:#fff;}
+  .img-drop strong{color:var(--maroon-700);}
+  .img-preview-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .img-preview-wrap img{max-height:140px;max-width:260px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:4px;object-fit:contain;}
+  .q-thumb{display:block;margin-top:6px;max-height:54px;max-width:120px;border-radius:6px;border:1px solid var(--line);background:#fff;padding:2px;object-fit:contain;}
+  .img-tag{display:inline-block;margin-top:4px;margin-left:4px;font-size:11px;color:var(--success);background:var(--success-bg);padding:2px 8px;border-radius:99px;font-weight:700;}
+  .modal-box .q-image{margin:0 auto 14px;max-height:260px;}
+
   .toast{
     position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;
     padding:13px 24px;border-radius:99px;font-size:14px;font-weight:600;box-shadow:var(--shadow);
@@ -301,7 +312,54 @@ function loadBank(){
     return Array.isArray(parsed) ? parsed : [];
   }catch(e){ return SEED_QUESTIONS.slice(); }
 }
-function saveBank(bank){ localStorage.setItem(BANK_KEY, JSON.stringify(bank)); }
+function saveBank(bank){
+  try{
+    localStorage.setItem(BANK_KEY, JSON.stringify(bank));
+    return true;
+  }catch(e){
+    showToast('Storage is full — remove some images or questions, then try again.');
+    return false;
+  }
+}
+
+/* ============ Images ============ */
+// Only allow image data URLs or http(s) links, so nothing unsafe ends up in an <img src>.
+function safeImage(src){
+  if(typeof src !== 'string') return '';
+  src = src.trim();
+  if(/^data:image\/(png|jpe?g|gif|webp|svg\+xml);base64,[A-Za-z0-9+/=\s]+$/i.test(src)) return src;
+  if(/^https?:\/\/\S+$/i.test(src)) return src;
+  return '';
+}
+// Shrink uploaded photos so the question bank fits in browser storage.
+// SVG and small files are kept as they are.
+function readImageFile(file){
+  return new Promise((resolve, reject) => {
+    if(!file || !/^image\//.test(file.type)) return reject(new Error('not an image'));
+    const reader = new FileReader();
+    reader.onerror = () => reject(reader.error);
+    reader.onload = () => {
+      const dataUrl = reader.result;
+      if(file.type === 'image/svg+xml' || file.size < 150 * 1024) return resolve(dataUrl);
+      const img = new Image();
+      img.onload = () => {
+        const MAX = 900;
+        const scale = Math.min(1, MAX / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        resolve(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = () => reject(new Error('could not load image'));
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+}
 function uid(){ return 'q_' + Math.random().toString(36).slice(2,10) + Date.now().toString(36); }
 
 let bank = loadBank();
@@ -399,6 +457,7 @@ function renderQuizStart(){
       const shuffled = shuffle(opts);
       return {
         question: q.question,
+        image: safeImage(q.image),
         explanation: q.explanation || '',
         topic: q.topic || '',
         options: shuffled,
@@ -427,6 +486,7 @@ function renderQuizPlay(){
     </div>
     <div class="quiz-card anim" id="quizCard">
       <h2 class="q-text">${esc(q.question)}</h2>
+      ${q.image ? `<img class="q-image" src="${esc(q.image)}" alt="Picture for this question">` : ''}
       <div class="options-grid" id="optsGrid">
         ${q.options.map((o, i) => `
           <button class="opt-btn" data-idx="${i}">
@@ -528,6 +588,8 @@ function renderResults(){
 /* ============ ADMIN: Question Maker ============ */
 let editingId = null;
 let searchTerm = '';
+let formImage = '';            // image attached to the question in the form
+let formImageFor = undefined;  // which question formImage belongs to (null = new question)
 
 function adminTabs(route){
   return `
@@ -543,6 +605,10 @@ function adminTabs(route){
 function renderAdminMaker(route){
   const editing = editingId ? bank.find(q => q.id === editingId) : null;
   const filtered = bank.filter(q => q.question.toLowerCase().includes(searchTerm.toLowerCase()));
+  if(formImageFor !== editingId){
+    formImage = editing ? safeImage(editing.image) : '';
+    formImageFor = editingId;
+  }
 
   app.innerHTML = `
     <div class="admin-shell">
@@ -555,6 +621,11 @@ function renderAdminMaker(route){
           <div class="field full">
             <label for="f-question">Question</label>
             <textarea id="f-question" required placeholder="e.g. What is the capital of India?">${esc(editing ? editing.question : '')}</textarea>
+          </div>
+          <div class="field full">
+            <label>Picture <span class="hint">(optional: a shape, pattern or diagram shown under the question)</span></label>
+            <div id="imgSlot"></div>
+            <input type="file" accept="image/*" id="f-image" style="display:none;">
           </div>
           <div class="form-grid">
             ${[0,1,2,3].map(i => `
@@ -601,7 +672,9 @@ function renderAdminMaker(route){
   `;
 
   document.getElementById('qForm').addEventListener('submit', onSubmitForm);
-  document.getElementById('clearFormBtn').addEventListener('click', () => { editingId = null; render(); });
+  document.getElementById('clearFormBtn').addEventListener('click', () => { editingId = null; formImageFor = undefined; render(); });
+  renderImageSlot();
+  document.getElementById('f-image').addEventListener('change', (e) => { attachImageFile(e.target.files[0]); e.target.value = ''; });
   document.getElementById('searchInput').addEventListener('input', (e) => { searchTerm = e.target.value; renderAdminMaker(route); });
   document.getElementById('exportBtn').addEventListener('click', exportJSON);
   document.getElementById('importInput').addEventListener('change', importJSON);
@@ -609,6 +682,54 @@ function renderAdminMaker(route){
   document.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => { editingId = b.dataset.edit; render(); window.scrollTo({top:0, behavior:'smooth'}); }));
   document.querySelectorAll('[data-delete]').forEach(b => b.addEventListener('click', () => onDelete(b.dataset.delete)));
   document.querySelectorAll('[data-preview]').forEach(b => b.addEventListener('click', () => openPreview(b.dataset.preview)));
+}
+
+function renderImageSlot(){
+  const slot = document.getElementById('imgSlot');
+  if(!slot) return;
+  if(formImage){
+    slot.innerHTML = `
+      <div class="img-preview-wrap">
+        <img src="${esc(formImage)}" alt="Question picture">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost btn-sm" id="imgReplaceBtn">Replace</button>
+          <button type="button" class="btn btn-danger" id="imgRemoveBtn">Remove</button>
+        </div>
+      </div>`;
+    document.getElementById('imgReplaceBtn').addEventListener('click', () => document.getElementById('f-image').click());
+    document.getElementById('imgRemoveBtn').addEventListener('click', () => { formImage = ''; renderImageSlot(); });
+    return;
+  }
+  slot.innerHTML = `
+    <div class="img-drop" id="imgDrop" tabindex="0" role="button">
+      <strong>Click to upload</strong> or drag a picture here
+      <div style="font-size:12px;margin-top:4px;">PNG, JPG, GIF, WEBP or SVG. Big photos are shrunk automatically.</div>
+    </div>
+    <div class="option-row" style="margin-top:8px;">
+      <input type="text" id="f-image-url" placeholder="…or paste an image link (https://…)">
+      <button type="button" class="btn btn-ghost btn-sm" id="imgUrlBtn">Use link</button>
+    </div>`;
+  const drop = document.getElementById('imgDrop');
+  drop.addEventListener('click', () => document.getElementById('f-image').click());
+  drop.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); document.getElementById('f-image').click(); } });
+  drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('drag'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('drag'));
+  drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('drag'); attachImageFile(e.dataTransfer.files[0]); });
+  document.getElementById('imgUrlBtn').addEventListener('click', () => {
+    const url = safeImage(document.getElementById('f-image-url').value);
+    if(!url){ showToast('Paste a link that starts with https://'); return; }
+    formImage = url; renderImageSlot();
+  });
+}
+
+async function attachImageFile(file){
+  if(!file) return;
+  try{
+    formImage = await readImageFile(file);
+    renderImageSlot();
+  }catch(err){
+    showToast('That file is not a picture we can use.');
+  }
 }
 
 function renderQuestionTable(list){
@@ -624,6 +745,7 @@ function renderQuestionTable(list){
             <td class="q-cell">
               <div class="qt">${esc(q.question)}</div>
               ${q.topic ? `<span class="topic-tag">${esc(q.topic)}</span>` : ''}
+              ${safeImage(q.image) ? `<span class="img-tag">🖼 Picture</span><img class="q-thumb" src="${esc(safeImage(q.image))}" alt="" loading="lazy">` : ''}
             </td>
             <td><span class="correct-pill">${esc(q.options[q.correct])}</span></td>
             <td>
@@ -653,17 +775,22 @@ function onSubmitForm(e){
     return;
   }
   const correct = parseInt(correctRadio.value, 10);
+  const image = safeImage(formImage);
 
+  const before = JSON.stringify(bank);
   if(editingId){
     const q = bank.find(x => x.id === editingId);
     Object.assign(q, { question, options, correct, topic, explanation });
-    showToast('Question updated.');
+    if(image) q.image = image; else delete q.image;
   } else {
-    bank.push({ id: uid(), question, options, correct, topic, explanation });
-    showToast('Question added.');
+    const q = { id: uid(), question, options, correct, topic, explanation };
+    if(image) q.image = image;
+    bank.push(q);
   }
-  saveBank(bank);
+  if(!saveBank(bank)){ bank = JSON.parse(before); return; }   // keep the form filled so nothing is lost
+  showToast(editingId ? 'Question updated.' : 'Question added.');
   editingId = null;
+  formImageFor = undefined;
   render();
 }
 
@@ -683,6 +810,7 @@ function openPreview(id){
       <div class="modal-box">
         <h3>Preview</h3>
         <p style="font-family:'Fraunces',serif;font-weight:600;font-size:19px;">${esc(q.question)}</p>
+        ${safeImage(q.image) ? `<img class="q-image" src="${esc(safeImage(q.image))}" alt="Picture for this question">` : ''}
         <div style="display:flex;flex-direction:column;gap:8px;">
           ${q.options.map((o,i) => `
             <div style="padding:10px 14px;border-radius:10px;border:1.5px solid ${i===q.correct ? 'var(--success)' : 'var(--line)'};background:${i===q.correct ? 'var(--success-bg)' : 'var(--cream)'};">
@@ -718,10 +846,17 @@ function importJSON(e){
       const data = JSON.parse(reader.result);
       if(!Array.isArray(data)) throw new Error('not an array');
       const cleaned = data.filter(q => q.question && Array.isArray(q.options) && q.options.length === 4 && typeof q.correct === 'number')
-        .map(q => ({ id: uid(), question: q.question, options: q.options, correct: q.correct, topic: q.topic || '', explanation: q.explanation || '' }));
+        .map(q => {
+          const item = { id: uid(), question: q.question, options: q.options, correct: q.correct, topic: q.topic || '', explanation: q.explanation || '' };
+          const img = safeImage(q.image);
+          if(img) item.image = img;
+          return item;
+        });
+      const previous = bank;
       bank = bank.concat(cleaned);
-      saveBank(bank);
-      showToast(`Imported ${cleaned.length} question(s).`);
+      if(!saveBank(bank)){ bank = previous; return; }
+      const withImg = cleaned.filter(q => q.image).length;
+      showToast(`Imported ${cleaned.length} question(s)${withImg ? `, ${withImg} with pictures` : ''}.`);
       render();
     }catch(err){
       showToast('That file could not be read as a question list.');
