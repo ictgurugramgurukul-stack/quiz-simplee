@@ -254,6 +254,20 @@
   .img-tag{display:inline-block;margin-top:4px;margin-left:4px;font-size:11px;color:var(--success);background:var(--success-bg);padding:2px 8px;border-radius:99px;font-weight:700;}
   .modal-box .q-image{margin:0 auto 14px;max-height:260px;}
 
+  /* class */
+  .q-meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;}
+  .class-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,var(--gold-light),var(--gold));color:var(--maroon-900);padding:6px 14px;border-radius:99px;font-size:13px;font-weight:800;letter-spacing:.02em;}
+  .topic-badge{display:inline-flex;align-items:center;background:var(--maroon-100);color:var(--maroon-700);padding:6px 14px;border-radius:99px;font-size:13px;font-weight:700;}
+  .class-tag{display:inline-block;margin-top:4px;margin-right:4px;font-size:11px;color:var(--maroon-900);background:var(--gold-light);padding:2px 8px;border-radius:99px;font-weight:800;}
+  .class-picker{margin:0 auto 30px;max-width:640px;}
+  .class-picker .lbl{font-size:13px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;}
+  .class-chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+  .class-chip{background:var(--card);border:1.5px solid var(--line);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;transition:all .15s ease;}
+  .class-chip:hover{border-color:var(--maroon-600);color:var(--maroon-700);}
+  .class-chip.active{background:var(--maroon-700);border-color:var(--maroon-700);color:#fff;}
+  .class-chip .n{font-family:'JetBrains Mono',monospace;font-size:12px;opacity:.75;margin-left:4px;}
+  .class-filter{max-width:170px;}
+
   .toast{
     position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;
     padding:13px 24px;border-radius:99px;font-size:14px;font-weight:600;box-shadow:var(--shadow);
@@ -360,6 +374,19 @@ function readImageFile(file){
     reader.readAsDataURL(file);
   });
 }
+/* ============ Classes ============ */
+const CLASS_OPTIONS = ['Class 1-2','Class 3-5','Class 6-7','Class 8-10','Class 11-12','Audience'];
+function getClass(q){ return (q && typeof q.class === 'string') ? q.class.trim() : ''; }
+// All class names in use, in a sensible order (known ones first, then any custom ones).
+function classesInBank(){
+  const used = [...new Set(bank.map(getClass).filter(Boolean))];
+  const known = CLASS_OPTIONS.filter(c => used.includes(c));
+  const custom = used.filter(c => !CLASS_OPTIONS.includes(c)).sort();
+  return known.concat(custom);
+}
+let selectedClass = 'all';     // class chosen on the home screen
+let classFilter = 'all';       // class filter in the admin question list
+
 function uid(){ return 'q_' + Math.random().toString(36).slice(2,10) + Date.now().toString(36); }
 
 let bank = loadBank();
@@ -420,39 +447,52 @@ function render(){
 }
 
 /* ============ HOME ============ */
-function renderHome(){
+function renderHome(noAnim){
+  const classes = classesInBank();
+  if(selectedClass !== 'all' && !classes.includes(selectedClass)) selectedClass = 'all';
+  const readyCount = selectedClass === 'all' ? bank.length : bank.filter(q => getClass(q) === selectedClass).length;
   app.innerHTML = `
-    <div class="home-hero">
+    <div class="home-hero" ${noAnim ? 'style="animation:none"' : ''}>
       <div class="kicker">Shree Swaminarayan Gurukul International School</div>
       <h1>Trivia</h1>
       <p>A quick, no-login quiz for the classroom. Answer a round of questions, see how you did, and go again.</p>
-      <button class="btn btn-primary" id="startBtn">Start Quiz</button>
+      ${classes.length ? `
+        <div class="class-picker">
+          <div class="lbl">Choose class</div>
+          <div class="class-chips">
+            <button class="class-chip ${selectedClass === 'all' ? 'active' : ''}" data-class="all">All classes<span class="n">${bank.length}</span></button>
+            ${classes.map(c => `<button class="class-chip ${selectedClass === c ? 'active' : ''}" data-class="${esc(c)}">${esc(c)}<span class="n">${bank.filter(q => getClass(q) === c).length}</span></button>`).join('')}
+          </div>
+        </div>` : ''}
+      <button class="btn btn-primary" id="startBtn">Start Quiz${selectedClass !== 'all' ? ` · ${esc(selectedClass)}` : ''}</button>
       <div class="home-stats">
-        <div class="stat-pill"><div class="num mono">${bank.length}</div><div class="lbl">Questions ready</div></div>
+        <div class="stat-pill"><div class="num mono">${readyCount}</div><div class="lbl">Questions ready</div></div>
         <div class="stat-pill"><div class="num mono">4</div><div class="lbl">Options each</div></div>
         <div class="stat-pill"><div class="num mono">&infin;</div><div class="lbl">No timer</div></div>
       </div>
     </div>
   `;
   document.getElementById('startBtn').addEventListener('click', () => navigate('#/quiz'));
+  document.querySelectorAll('[data-class]').forEach(b => b.addEventListener('click', () => { selectedClass = b.dataset.class; renderHome(true); }));
 }
 
 /* ============ QUIZ ============ */
 let quizState = null;
 
 function renderQuizStart(){
-  if(bank.length === 0){
+  const pool = selectedClass === 'all' ? bank : bank.filter(q => getClass(q) === selectedClass);
+  if(pool.length === 0){
     app.innerHTML = `
       <div class="quiz-card anim" style="text-align:center;">
-        <h2 class="display" style="color:var(--maroon-700);">No questions yet</h2>
+        <h2 class="display" style="color:var(--maroon-700);">No questions yet${selectedClass !== 'all' ? ` for ${esc(selectedClass)}` : ''}</h2>
         <p style="color:var(--ink-soft);">Ask an admin to add some questions before starting the quiz.</p>
         <a href="#/admin" class="btn btn-gold" style="display:inline-block;text-decoration:none;">Go to Question Maker</a>
       </div>`;
     return;
   }
-  const count = Math.min(10, bank.length);
+  const count = Math.min(10, pool.length);
   quizState = {
-    questions: shuffle(bank).slice(0, count).map(q => {
+    questions: shuffle(pool).slice(0, count).map(q => {
       const opts = q.options.map((text, i) => ({text, isCorrect: i === q.correct}));
       const shuffled = shuffle(opts);
       return {
@@ -460,6 +500,7 @@ function renderQuizStart(){
         image: safeImage(q.image),
         explanation: q.explanation || '',
         topic: q.topic || '',
+        cls: getClass(q),
         options: shuffled,
       };
     }),
@@ -485,6 +526,10 @@ function renderQuizPlay(){
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
     </div>
     <div class="quiz-card anim" id="quizCard">
+      ${(q.cls || q.topic) ? `<div class="q-meta">
+        ${q.cls ? `<span class="class-badge">🎓 ${esc(q.cls)}</span>` : ''}
+        ${q.topic ? `<span class="topic-badge">${esc(q.topic)}</span>` : ''}
+      </div>` : ''}
       <h2 class="q-text">${esc(q.question)}</h2>
       ${q.image ? `<img class="q-image" src="${esc(q.image)}" alt="Picture for this question">` : ''}
       <div class="options-grid" id="optsGrid">
@@ -573,7 +618,7 @@ function renderResults(){
         </div>
       </div>
       <h2 class="results-title display">${pct >= 80 ? 'Excellent work!' : pct >= 50 ? 'Well played!' : 'Good effort!'}</h2>
-      <p class="results-sub">Here's how the round went.</p>
+      <p class="results-sub">Here's how the round went${selectedClass !== 'all' ? ` for <strong>${esc(selectedClass)}</strong>` : ''}.</p>
       <div class="results-grid">
         <div class="card"><div class="num">${correct}</div><div class="lbl">Correct</div></div>
         <div class="card"><div class="num">${total - correct}</div><div class="lbl">Missed</div></div>
@@ -604,7 +649,12 @@ function adminTabs(route){
 
 function renderAdminMaker(route){
   const editing = editingId ? bank.find(q => q.id === editingId) : null;
-  const filtered = bank.filter(q => q.question.toLowerCase().includes(searchTerm.toLowerCase()));
+  const classes = classesInBank();
+  if(classFilter !== 'all' && classFilter !== 'none' && !classes.includes(classFilter)) classFilter = 'all';
+  const filtered = bank.filter(q => q.question.toLowerCase().includes(searchTerm.toLowerCase()))
+    .filter(q => classFilter === 'all' ? true : classFilter === 'none' ? !getClass(q) : getClass(q) === classFilter);
+  const editingClass = editing ? getClass(editing) : '';
+  const classChoices = [...new Set(CLASS_OPTIONS.concat(classes))];
   if(formImageFor !== editingId){
     formImage = editing ? safeImage(editing.image) : '';
     formImageFor = editingId;
@@ -638,9 +688,16 @@ function renderAdminMaker(route){
               </div>
             `).join('')}
           </div>
-          <div class="field full">
-            <label for="f-topic">Topic <span class="hint">(optional, helps you search later)</span></label>
-            <input type="text" id="f-topic" placeholder="e.g. History" value="${esc(editing ? (editing.topic||'') : '')}">
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-class">Class <span class="hint">(shown on the question)</span></label>
+              <input type="text" id="f-class" list="classList" placeholder="e.g. Class 3-5" value="${esc(editingClass)}">
+              <datalist id="classList">${classChoices.map(c => `<option value="${esc(c)}"></option>`).join('')}</datalist>
+            </div>
+            <div class="field">
+              <label for="f-topic">Topic <span class="hint">(optional, helps you search later)</span></label>
+              <input type="text" id="f-topic" placeholder="e.g. History" value="${esc(editing ? (editing.topic||'') : '')}">
+            </div>
           </div>
           <div class="field full">
             <label for="f-exp">Explanation <span class="hint">(optional, shown after answering)</span></label>
@@ -658,6 +715,11 @@ function renderAdminMaker(route){
           <h2 style="margin:0;">All Questions</h2>
           <div class="toolbar-actions">
             <input type="text" class="search-input" id="searchInput" placeholder="Search questions…" value="${esc(searchTerm)}">
+            <select class="class-filter" id="classFilter" aria-label="Filter by class">
+              <option value="all" ${classFilter === 'all' ? 'selected' : ''}>All classes</option>
+              ${classes.map(c => `<option value="${esc(c)}" ${classFilter === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+              <option value="none" ${classFilter === 'none' ? 'selected' : ''}>No class set</option>
+            </select>
             <button class="btn btn-ghost btn-sm" id="exportBtn">Export JSON</button>
             <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
               Import JSON
@@ -676,6 +738,7 @@ function renderAdminMaker(route){
   renderImageSlot();
   document.getElementById('f-image').addEventListener('change', (e) => { attachImageFile(e.target.files[0]); e.target.value = ''; });
   document.getElementById('searchInput').addEventListener('input', (e) => { searchTerm = e.target.value; renderAdminMaker(route); });
+  document.getElementById('classFilter').addEventListener('change', (e) => { classFilter = e.target.value; renderAdminMaker(route); });
   document.getElementById('exportBtn').addEventListener('click', exportJSON);
   document.getElementById('importInput').addEventListener('change', importJSON);
 
@@ -744,6 +807,7 @@ function renderQuestionTable(list){
           <tr>
             <td class="q-cell">
               <div class="qt">${esc(q.question)}</div>
+              ${getClass(q) ? `<span class="class-tag">🎓 ${esc(getClass(q))}</span>` : ''}
               ${q.topic ? `<span class="topic-tag">${esc(q.topic)}</span>` : ''}
               ${safeImage(q.image) ? `<span class="img-tag">🖼 Picture</span><img class="q-thumb" src="${esc(safeImage(q.image))}" alt="" loading="lazy">` : ''}
             </td>
@@ -768,6 +832,7 @@ function onSubmitForm(e){
   const options = [0,1,2,3].map(i => document.getElementById('f-opt'+i).value.trim());
   const correctRadio = document.querySelector('input[name="correct"]:checked');
   const topic = document.getElementById('f-topic').value.trim();
+  const cls = document.getElementById('f-class').value.trim();
   const explanation = document.getElementById('f-exp').value.trim();
 
   if(!question || options.some(o => !o) || !correctRadio){
@@ -781,9 +846,11 @@ function onSubmitForm(e){
   if(editingId){
     const q = bank.find(x => x.id === editingId);
     Object.assign(q, { question, options, correct, topic, explanation });
+    if(cls) q.class = cls; else delete q.class;
     if(image) q.image = image; else delete q.image;
   } else {
     const q = { id: uid(), question, options, correct, topic, explanation };
+    if(cls) q.class = cls;
     if(image) q.image = image;
     bank.push(q);
   }
@@ -809,6 +876,10 @@ function openPreview(id){
     <div class="modal-overlay" id="modalOverlay">
       <div class="modal-box">
         <h3>Preview</h3>
+        ${(getClass(q) || q.topic) ? `<div class="q-meta">
+          ${getClass(q) ? `<span class="class-badge">🎓 ${esc(getClass(q))}</span>` : ''}
+          ${q.topic ? `<span class="topic-badge">${esc(q.topic)}</span>` : ''}
+        </div>` : ''}
         <p style="font-family:'Fraunces',serif;font-weight:600;font-size:19px;">${esc(q.question)}</p>
         ${safeImage(q.image) ? `<img class="q-image" src="${esc(safeImage(q.image))}" alt="Picture for this question">` : ''}
         <div style="display:flex;flex-direction:column;gap:8px;">
@@ -848,6 +919,8 @@ function importJSON(e){
       const cleaned = data.filter(q => q.question && Array.isArray(q.options) && q.options.length === 4 && typeof q.correct === 'number')
         .map(q => {
           const item = { id: uid(), question: q.question, options: q.options, correct: q.correct, topic: q.topic || '', explanation: q.explanation || '' };
+          const cls = getClass(q);
+          if(cls) item.class = cls;
           const img = safeImage(q.image);
           if(img) item.image = img;
           return item;
@@ -856,7 +929,8 @@ function importJSON(e){
       bank = bank.concat(cleaned);
       if(!saveBank(bank)){ bank = previous; return; }
       const withImg = cleaned.filter(q => q.image).length;
-      showToast(`Imported ${cleaned.length} question(s)${withImg ? `, ${withImg} with pictures` : ''}.`);
+      const clsCount = new Set(cleaned.map(getClass).filter(Boolean)).size;
+      showToast(`Imported ${cleaned.length} question(s)${withImg ? `, ${withImg} with pictures` : ''}${clsCount ? `, ${clsCount} class group(s)` : ''}.`);
       render();
     }catch(err){
       showToast('That file could not be read as a question list.');
@@ -916,6 +990,11 @@ function renderAdminGenerator(){
             </select>
           </div>
           <div class="field">
+            <label for="g-class">Class <span class="hint">(given to every generated question)</span></label>
+            <input type="text" id="g-class" list="genClassList" placeholder="e.g. Class 3-5">
+            <datalist id="genClassList">${[...new Set(CLASS_OPTIONS.concat(classesInBank()))].map(c => `<option value="${esc(c)}"></option>`).join('')}</datalist>
+          </div>
+          <div class="field">
             <label for="g-count">Number of questions</label>
             <input type="number" id="g-count" min="1" max="30" value="10">
           </div>
@@ -938,7 +1017,8 @@ function renderAdminGenerator(){
     const topic = document.getElementById('g-topic').value.trim() || 'General Knowledge';
     const difficulty = document.getElementById('g-diff').value;
     const count = Math.max(1, Math.min(30, parseInt(document.getElementById('g-count').value, 10) || 10));
-    generatedQueue = generateDemoQuestions(topic, difficulty, count);
+    const genClass = document.getElementById('g-class').value.trim();
+    generatedQueue = generateDemoQuestions(topic, difficulty, count).map(g => (genClass ? {...g, cls: genClass} : g));
     renderAdminGenerator();
   });
   if(generatedQueue.length) renderGenResults();
@@ -954,7 +1034,7 @@ function renderGenResults(){
       <div class="top-row">
         <label style="display:flex;gap:10px;align-items:flex-start;flex:1;">
           <input type="checkbox" class="select-check" data-select="${g._genId}" ${g.selected ? 'checked' : ''}>
-          <span class="gq">${esc(g.question)}</span>
+          <span class="gq">${g.cls ? `<span class="class-tag">🎓 ${esc(g.cls)}</span> ` : ''}${esc(g.question)}</span>
         </label>
       </div>
       <div class="gen-opts">
@@ -1019,7 +1099,9 @@ function addSelectedGenerated(){
   const selected = generatedQueue.filter(g => g.selected);
   if(selected.length === 0){ showToast('Select at least one question to add.'); return; }
   selected.forEach(g => {
-    bank.push({ id: uid(), question: g.question, options: g.options, correct: g.correct, topic: g.topic, explanation: g.explanation });
+    const item = { id: uid(), question: g.question, options: g.options, correct: g.correct, topic: g.topic, explanation: g.explanation };
+    if(g.cls) item.class = g.cls;
+    bank.push(item);
   });
   saveBank(bank);
   generatedQueue = generatedQueue.filter(g => !g.selected);
